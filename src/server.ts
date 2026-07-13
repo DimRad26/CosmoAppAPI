@@ -1,5 +1,5 @@
 import express from "express";
-import {router} from "./Routers/apod";
+import {router} from "./Routers/apodRouter";
 
 const app = express();
 const port = 8000;
