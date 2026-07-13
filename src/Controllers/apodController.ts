@@ -1,5 +1,5 @@
 import * as fs from "node:fs";
-import {getImageByDateService, getImageByIntervalService} from "../Servicies/apodServicies";
+import {getImageByDateService, getImagesByIntervalService} from "../Servicies/apodServicies";
 
 export function getTodayImageController(req, res) : void {
     try {
@@ -31,10 +31,13 @@ export function getImageByIntervalController(req, res) : void {
     try {
         let {start_date, end_date} = req.query;
         if (!end_date) end_date = new Date().toDateString();
+        let {page} = req.query;
+        if (!page) page = 1;
+
         const data = fs.readFileSync('./APOD_responses/01-01_04-26.json', 'utf8');
         const images = JSON.parse(data);
 
-        let selectedImages = getImageByIntervalService(images, new Date(start_date), new Date(end_date));
+        let selectedImages = getImagesByIntervalService(images, new Date(start_date), new Date(end_date), page);
         res.send(selectedImages);
     }
     catch (err) {

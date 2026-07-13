@@ -16,7 +16,22 @@ export function getImageByDateService(images : any, date : Date) : any {
     return undefined;
 }
 
-export function getImageByIntervalService(images : any, start_date : Date, end_date: Date) : any {
+function pageSystemService(list: any[], page: number) : any[] {
+    const PAGE_SIZE = 5;
+    const numberOfPages = Math.ceil(list.length / PAGE_SIZE);
+
+    if (page < 1 || page > numberOfPages) {
+        throw new Error('Page Number out of range');
+    }
+
+    let start_index: number, end_index: number;
+    start_index = (page - 1) * PAGE_SIZE;
+    end_index = (page == numberOfPages) ? list.length : page * PAGE_SIZE;
+
+    return list.slice(start_index, end_index);
+}
+
+export function getImagesByIntervalService(images : any, start_date : Date, end_date: Date, page: number) : any {
     if (start_date > end_date)
         [start_date, end_date] = [end_date, start_date];
     // const sortedImages = [...images].sort((a, b) => a.date.localeCompare(b.date));
@@ -41,5 +56,5 @@ export function getImageByIntervalService(images : any, start_date : Date, end_d
     for (let index = start_index; index <= end_index; index++)
         selectedImages.push(sortedImages[index]);
 
-    return selectedImages;
+    return pageSystemService(selectedImages, page);
 }
