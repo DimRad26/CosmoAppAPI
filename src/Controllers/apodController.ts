@@ -1,5 +1,5 @@
 import * as fs from "node:fs";
-import {getImageByDateService, getImagesByIntervalService} from "../Servicies/apodServicies";
+import {getImageByDateService, getImagesByIntervalService, getRandomImagesService} from "../Servicies/apodServicies";
 
 export function getTodayImageController(req, res) : void {
     try {
@@ -38,6 +38,21 @@ export function getImageByIntervalController(req, res) : void {
         const images = JSON.parse(data);
 
         let selectedImages = getImagesByIntervalService(images, new Date(start_date), new Date(end_date), page);
+        res.send(selectedImages);
+    }
+    catch (err) {
+        res.status(500).send({error: err.message});
+    }
+}
+
+export function getRandomImagesController(req, res) : void {
+    try {
+        let {count} = req.query;
+        if (!count) count = 1;
+        const data = fs.readFileSync('./APOD_responses/01-01_04-26.json', 'utf8');
+        const images = JSON.parse(data);
+
+        let selectedImages = getRandomImagesService(images, count);
         res.send(selectedImages);
     }
     catch (err) {

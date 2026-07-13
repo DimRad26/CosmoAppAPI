@@ -58,3 +58,9 @@ export function getImagesByIntervalService(images : any, start_date : Date, end_
 
     return pageSystemService(selectedImages, page);
 }
+
+export function getRandomImagesService(images: any, count: number) : any[] {
+    count = Math.min(Math.max(count, 1), images.length);
+    const shuffledArray = [...images].sort(() => Math.random() - 0.5);
+    return shuffledArray.slice(0, count);
+}
