@@ -1,11 +1,10 @@
 import express from "express";
+import {router} from "./Routers/apodRouter";
 
 const app = express();
 const port = 8000;
 
 app.use(express.json());
-const router = express.Router();
-router.get('/test', (req, res) => res.send('Hello world !'));
 app.use('/', router);
 
 app.listen(port, () => {
